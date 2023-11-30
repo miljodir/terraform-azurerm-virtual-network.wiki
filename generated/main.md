@@ -38,7 +38,7 @@ module "main" {
 | Name | Source | Version |
 |------|--------|---------|
 | <a name="module_group_member"></a> [group\_member](#module\_group\_member) | ./modules/rbac_role | n/a |
-| <a name="module_nsgs"></a> [nsgs](#module\_nsgs) | miljodir/nsg/azurerm | >= 1.0. < 2.0 |
+| <a name="module_nsgs"></a> [nsgs](#module\_nsgs) | miljodir/nsg/azurerm | >= 1.0, < 2.0 |
 
 ## Resources
 
@@ -83,9 +83,15 @@ module "main" {
 # Changelog
 <!-- CHANGELOG MARKER -->
 ## 1.0.0 (2023-11-30)
+* PR [#2](https://github.com/miljodir/terraform-azurerm-virtual-network/pull/2) - Fix constraint
+
+```
+Re-establish 1.0.0 of module.
+```
+
+## 1.0.0 (2023-11-30)
 * PR [#1](https://github.com/miljodir/terraform-azurerm-virtual-network/pull/1) - Add outline for v1 module
 
 ```
 Creates v1 tag for existing module
 ```
-
