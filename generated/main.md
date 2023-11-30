@@ -1,0 +1,91 @@
+<!--
+Replace this comment with an introduction about the module!
+Text and markdown up here will be preserved over time,
+while the rest of the wiki page is generated from the release process.
+-->
+
+<!-- WARNING: Sections below this comment will be replaced and/or added to automatically. -->
+
+<!-- BEGIN DOCS -->
+# Module Location
+To use this module in your Terraform, use the below source value.
+
+```hcl
+module "main" {
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-network?ref=1.0.0"
+
+  # also any inputs for the module (see below)
+}
+```
+
+# Module Attributes
+
+<!-- BEGIN_TF_DOCS -->
+## Requirements
+
+| Name | Version |
+|------|---------|
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.5 |
+
+## Providers
+
+| Name | Version |
+|------|---------|
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | n/a |
+
+## Modules
+
+| Name | Source | Version |
+|------|--------|---------|
+| <a name="module_group_member"></a> [group\_member](#module\_group\_member) | ./modules/rbac_role | n/a |
+| <a name="module_nsgs"></a> [nsgs](#module\_nsgs) | miljodir/nsg/azurerm | >= 1.0. < 2.0 |
+
+## Resources
+
+| Name | Type |
+|------|------|
+| [azurerm_resource_group.rg](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/resource_group) | resource |
+| [azurerm_subnet.subnet](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/subnet) | resource |
+| [azurerm_subnet_network_security_group_association.nsg_assoc](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/subnet_network_security_group_association) | resource |
+| [azurerm_subnet_route_table_association.vnet](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/subnet_route_table_association) | resource |
+| [azurerm_virtual_network.vnet](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_network) | resource |
+| [azurerm_resource_group.vnet](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/resource_group) | data source |
+
+## Inputs
+
+| Name | Description | Type | Default | Required |
+|------|-------------|------|---------|:--------:|
+| <a name="input_address_space"></a> [address\_space](#input\_address\_space) | The address space that is used by the virtual network. This value must be provided | `list(string)` | n/a | yes |
+| <a name="input_resource_group_name"></a> [resource\_group\_name](#input\_resource\_group\_name) | Name of the resource group | `string` | n/a | yes |
+| <a name="input_create_resource_group"></a> [create\_resource\_group](#input\_create\_resource\_group) | Create resource group for network resources automatically? Defaults to false. | `bool` | `false` | no |
+| <a name="input_disable_microsegmentation"></a> [disable\_microsegmentation](#input\_disable\_microsegmentation) | Disable microsegmentation between subnets? Should only be used if necessary. Defaults to false. | `bool` | `false` | no |
+| <a name="input_dns_servers"></a> [dns\_servers](#input\_dns\_servers) | The DNS servers to be used with vNet. | `list(string)` | <pre>[<br>  "172.26.1.4"<br>]</pre> | no |
+| <a name="input_location"></a> [location](#input\_location) | The location for virtual network resource. Defaults to resource group location if existing. If you want to create a resource group you must provide a location. | `string` | `null` | no |
+| <a name="input_nsg_use_for_each"></a> [nsg\_use\_for\_each](#input\_nsg\_use\_for\_each) | Use for\_each for creation of NSGs instead of count. Defaults to false. | `bool` | `false` | no |
+| <a name="input_route_tables_ids"></a> [route\_tables\_ids](#input\_route\_tables\_ids) | A map of subnet name to Route table ids | `map(string)` | `{}` | no |
+| <a name="input_subnets"></a> [subnets](#input\_subnets) | A map of subnets that should be created | <pre>map(object({<br>    address_prefixes     = list(string)<br>    service_endpoints    = optional(list(string))<br>    identity_delegations = optional(list(string), [""])<br>    delegation = optional(map(object({<br>      name    = string<br>      actions = optional(list(string))<br>    })))<br>    create_nsg                  = optional(bool, true)<br>    network_security_group_name = optional(string, null)<br>    custom_rules = optional(list(object({<br>      name                                       = optional(string, "custom_rule_name")<br>      description                                = optional(string)<br>      priority                                   = number<br>      direction                                  = optional(string, "Any")<br>      access                                     = optional(string, "Deny")<br>      protocol                                   = optional(string, "*")<br>      source_port_range                          = optional(any)<br>      destination_port_range                     = optional(string, null)<br>      destination_port_ranges                    = optional(list(string), null)<br>      source_address_prefix                      = optional(string, null)<br>      source_address_prefixes                    = optional(list(string), null)<br>      destination_address_prefix                 = optional(string, null)<br>      destination_address_prefixes               = optional(list(string), null)<br>      source_application_security_group_ids      = optional(list(string), null)<br>      destination_application_security_group_ids = optional(list(string), null)<br>    })), [])<br>  }))</pre> | `{}` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | The tags to associate with your network and subnets. | `map(string)` | `null` | no |
+| <a name="input_vnet_name"></a> [vnet\_name](#input\_vnet\_name) | Name of the vnet to create | `string` | `null` | no |
+
+## Outputs
+
+| Name | Description |
+|------|-------------|
+| <a name="output_nsg_association_ids"></a> [nsg\_association\_ids](#output\_nsg\_association\_ids) | The ids of all NSG associations |
+| <a name="output_nsgs"></a> [nsgs](#output\_nsgs) | All nsgs created by this module |
+| <a name="output_rg"></a> [rg](#output\_rg) | All available outputs from the resource group resource |
+| <a name="output_subnets"></a> [subnets](#output\_subnets) | All outputs from the created subnets |
+| <a name="output_vnet"></a> [vnet](#output\_vnet) | All outputs from the virtual network resource |
+<!-- END_TF_DOCS -->
+<!-- END DOCS -->
+
+
+# Changelog
+<!-- CHANGELOG MARKER -->
+## 1.0.0 (2023-11-30)
+* PR [#1](https://github.com/miljodir/terraform-azurerm-virtual-network/pull/1) - Add outline for v1 module
+
+```
+Creates v1 tag for existing module
+```
+
