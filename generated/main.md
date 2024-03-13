@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-network?ref=1.0.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-network?ref=1.1.0"
 
   # also any inputs for the module (see below)
 }
@@ -38,7 +38,7 @@ module "main" {
 | Name | Source | Version |
 |------|--------|---------|
 | <a name="module_group_member"></a> [group\_member](#module\_group\_member) | ./modules/rbac_role | n/a |
-| <a name="module_nsgs"></a> [nsgs](#module\_nsgs) | miljodir/nsg/azurerm | >= 1.0, < 2.0 |
+| <a name="module_nsgs"></a> [nsgs](#module\_nsgs) | miljodir/nsg/azurerm | ~> 1.0 |
 
 ## Resources
 
@@ -61,7 +61,7 @@ module "main" {
 | <a name="input_disable_microsegmentation"></a> [disable\_microsegmentation](#input\_disable\_microsegmentation) | Disable microsegmentation between subnets? Should only be used if necessary. Defaults to false. | `bool` | `false` | no |
 | <a name="input_dns_servers"></a> [dns\_servers](#input\_dns\_servers) | The DNS servers to be used with vNet. | `list(string)` | <pre>[<br>  "172.26.1.4"<br>]</pre> | no |
 | <a name="input_location"></a> [location](#input\_location) | The location for virtual network resource. Defaults to resource group location if existing. If you want to create a resource group you must provide a location. | `string` | `null` | no |
-| <a name="input_nsg_use_for_each"></a> [nsg\_use\_for\_each](#input\_nsg\_use\_for\_each) | Use for\_each for creation of NSGs instead of count. Defaults to false. | `bool` | `false` | no |
+| <a name="input_nsg_use_for_each"></a> [nsg\_use\_for\_each](#input\_nsg\_use\_for\_each) | Obsolete variable, left in place for backwards compatibility. | `bool` | `true` | no |
 | <a name="input_route_tables_ids"></a> [route\_tables\_ids](#input\_route\_tables\_ids) | A map of subnet name to Route table ids | `map(string)` | `{}` | no |
 | <a name="input_subnets"></a> [subnets](#input\_subnets) | A map of subnets that should be created | <pre>map(object({<br>    address_prefixes     = list(string)<br>    service_endpoints    = optional(list(string))<br>    identity_delegations = optional(list(string), [""])<br>    delegation = optional(map(object({<br>      name    = string<br>      actions = optional(list(string))<br>    })))<br>    create_nsg                  = optional(bool, true)<br>    network_security_group_name = optional(string, null)<br>    custom_rules = optional(list(object({<br>      name                                       = optional(string, "custom_rule_name")<br>      description                                = optional(string)<br>      priority                                   = number<br>      direction                                  = optional(string, "Any")<br>      access                                     = optional(string, "Deny")<br>      protocol                                   = optional(string, "*")<br>      source_port_range                          = optional(any)<br>      destination_port_range                     = optional(string, null)<br>      destination_port_ranges                    = optional(list(string), null)<br>      source_address_prefix                      = optional(string, null)<br>      source_address_prefixes                    = optional(list(string), null)<br>      destination_address_prefix                 = optional(string, null)<br>      destination_address_prefixes               = optional(list(string), null)<br>      source_application_security_group_ids      = optional(list(string), null)<br>      destination_application_security_group_ids = optional(list(string), null)<br>    })), [])<br>  }))</pre> | `{}` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | The tags to associate with your network and subnets. | `map(string)` | `null` | no |
@@ -82,6 +82,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.1.0 (2024-03-13)
+* PR [#3](https://github.com/miljodir/terraform-azurerm-virtual-network/pull/3) - Remove possibility to run something apart from for_each on nsg rules
+
+```
+Removes support for non for-each rules as these cause issues when being shuffled around.
+```
+
 ## 1.0.0 (2023-11-30)
 * PR [#2](https://github.com/miljodir/terraform-azurerm-virtual-network/pull/2) - Fix constraint
 
