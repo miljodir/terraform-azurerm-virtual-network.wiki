@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-network?ref=1.1.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-network?ref=1.1.1"
 
   # also any inputs for the module (see below)
 }
@@ -82,6 +82,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.1.1 (2024-09-02)
+* PR [#4](https://github.com/miljodir/terraform-azurerm-virtual-network/pull/4) - Multi-repo update: Ensure terraform uses azurerm 4.0 provider
+
+```
+Preparation for 4.0 upgrade
+```
+
 ## 1.1.0 (2024-03-13)
 * PR [#3](https://github.com/miljodir/terraform-azurerm-virtual-network/pull/3) - Remove possibility to run something apart from for_each on nsg rules
 
