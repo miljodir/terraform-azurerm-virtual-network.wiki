@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-network?ref=1.2.2"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-network?ref=1.2.3"
 
   # also any inputs for the module (see below)
 }
@@ -31,7 +31,7 @@ module "main" {
 
 | Name | Version |
 |------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | n/a |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | 4.31.0 |
 
 ## Modules
 
@@ -82,6 +82,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.2.3 (2025-06-04)
+* PR [#8](https://github.com/miljodir/terraform-azurerm-virtual-network/pull/8) - Fix logic yet again..
+
+```
+brainfart logic fixes
+```
+
 ## 1.2.2 (2025-06-04)
 * PR [#7](https://github.com/miljodir/terraform-azurerm-virtual-network/pull/7) - Fix logic for default outbound subnet
 
