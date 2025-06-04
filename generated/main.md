@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-network?ref=1.2.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-network?ref=1.2.1"
 
   # also any inputs for the module (see below)
 }
@@ -82,6 +82,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.2.1 (2025-06-04)
+* PR [#6](https://github.com/miljodir/terraform-azurerm-virtual-network/pull/6) - subnets: fix logic to target dev subnets only
+
+```
+var.vnet_name is often null. startswith(null,"d-") seems to be true.
+```
+
 ## 1.2.0 (2025-06-04)
 * PR [#5](https://github.com/miljodir/terraform-azurerm-virtual-network/pull/5) - map-1658-disable-default-outbound-access
 
