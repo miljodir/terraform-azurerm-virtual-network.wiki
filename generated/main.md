@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-network?ref=1.2.4"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-network?ref=1.2.5"
 
   # also any inputs for the module (see below)
 }
@@ -82,6 +82,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.2.5 (2025-07-03)
+* PR [#10](https://github.com/miljodir/terraform-azurerm-virtual-network/pull/10) - Adjust lazy default logic
+
+```
+Ensure p- vnets can be overridden.
+```
+
 ## 1.2.4 (2025-06-27)
 * PR [#9](https://github.com/miljodir/terraform-azurerm-virtual-network/pull/9) - deny default outbound access unless p- prefix
 
