@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-network?ref=1.2.5"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-network?ref=1.2.6"
 
   # also any inputs for the module (see below)
 }
@@ -82,6 +82,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.2.6 (2025-12-15)
+* PR [#12](https://github.com/miljodir/terraform-azurerm-virtual-network/pull/12) - Support overriding location for nsgs
+
+```
+NSGs need to be in the same region as the subnets they get attached to.
+```
+
 ## 1.2.5 (2025-07-03)
 * PR [#10](https://github.com/miljodir/terraform-azurerm-virtual-network/pull/10) - Adjust lazy default logic
 
