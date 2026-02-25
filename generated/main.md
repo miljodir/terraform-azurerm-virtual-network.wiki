@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-network?ref=1.4.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-network?ref=1.4.1"
 
   # also any inputs for the module (see below)
 }
@@ -86,6 +86,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.4.1 (2026-02-25)
+* PR [#17](https://github.com/miljodir/terraform-azurerm-virtual-network/pull/17) - add-tag-1.4.1
+
+```
+Forgot to add patch label in previous PR..
+```
+
 ## 1.4.0 (2026-02-25)
 * PR [#15](https://github.com/miljodir/terraform-azurerm-virtual-network/pull/15) - ipam-subnet-nsg-logic
 
