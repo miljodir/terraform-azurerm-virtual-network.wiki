@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-network?ref=1.4.1"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-network?ref=2.0.0"
 
   # also any inputs for the module (see below)
 }
@@ -67,7 +67,7 @@ module "main" {
 | <a name="input_number_of_ipv4_addresses"></a> [number\_of\_ipv4\_addresses](#input\_number\_of\_ipv4\_addresses) | The number of IPv4 addresses to use for the address range of the virtual network. | `number` | `256` | no |
 | <a name="input_number_of_ipv6_addresses"></a> [number\_of\_ipv6\_addresses](#input\_number\_of\_ipv6\_addresses) | The number of IPv6 addresses to use for the address range of the virtual network. | `number` | `281474976710656` | no |
 | <a name="input_route_tables_ids"></a> [route\_tables\_ids](#input\_route\_tables\_ids) | A map of subnet name to Route table ids | `map(string)` | `{}` | no |
-| <a name="input_subnets"></a> [subnets](#input\_subnets) | A map of subnets that should be created | <pre>map(object({<br>    address_prefixes                = optional(list(string))<br>    number_of_ipv4_addresses        = optional(number, 32)        # defaults to a /27<br>    use_ipv6_pool                   = optional(bool, false)<br>    number_of_ipv6_addresses        = optional(number, 4294967296) # defaults to a /64<br>    service_endpoints               = optional(list(string))<br>    default_outbound_access_enabled = optional(bool, false)<br>    identity_delegations            = optional(list(string), [""])<br>    delegation = optional(map(object({<br>      name    = string<br>      actions = optional(list(string))<br>    })))<br>    create_nsg                  = optional(bool, true)<br>    network_security_group_name = optional(string, null)<br>    custom_rules = optional(list(object({<br>      name                                       = optional(string, "custom_rule_name")<br>      description                                = optional(string)<br>      priority                                   = number<br>      direction                                  = optional(string, "Any")<br>      access                                     = optional(string, "Deny")<br>      protocol                                   = optional(string, "*")<br>      source_port_range                          = optional(any)<br>      destination_port_range                     = optional(string, null)<br>      destination_port_ranges                    = optional(list(string), null)<br>      source_address_prefix                      = optional(string, null)<br>      source_address_prefixes                    = optional(list(string), null)<br>      destination_address_prefix                 = optional(string, null)<br>      destination_address_prefixes               = optional(list(string), null)<br>      source_application_security_group_ids      = optional(list(string), null)<br>      destination_application_security_group_ids = optional(list(string), null)<br>    })), [])<br>  }))</pre> | `{}` | no |
+| <a name="input_subnets"></a> [subnets](#input\_subnets) | A map of subnets that should be created | <pre>map(object({<br>    address_prefixes                = optional(list(string))<br>    number_of_ipv4_addresses        = optional(number, 32) # defaults to a /27<br>    use_ipv6_pool                   = optional(bool, false)<br>    number_of_ipv6_addresses        = optional(number, 4294967296) # defaults to a /64<br>    service_endpoints               = optional(list(string))<br>    default_outbound_access_enabled = optional(bool, false)<br>    identity_delegations            = optional(list(string), [""])<br>    delegation = optional(map(object({<br>      name    = string<br>      actions = optional(list(string))<br>    })))<br>    create_nsg                  = optional(bool, true)<br>    network_security_group_name = optional(string, null)<br>    custom_rules = optional(list(object({<br>      name                                       = optional(string, "custom_rule_name")<br>      description                                = optional(string)<br>      priority                                   = number<br>      direction                                  = optional(string, "Any")<br>      access                                     = optional(string, "Deny")<br>      protocol                                   = optional(string, "*")<br>      source_port_range                          = optional(any)<br>      destination_port_range                     = optional(string, null)<br>      destination_port_ranges                    = optional(list(string), null)<br>      source_address_prefix                      = optional(string, null)<br>      source_address_prefixes                    = optional(list(string), null)<br>      destination_address_prefix                 = optional(string, null)<br>      destination_address_prefixes               = optional(list(string), null)<br>      source_application_security_group_ids      = optional(list(string), null)<br>      destination_application_security_group_ids = optional(list(string), null)<br>    })), [])<br>  }))</pre> | `{}` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | The tags to associate with your network and subnets. | `map(string)` | `null` | no |
 | <a name="input_vnet_name"></a> [vnet\_name](#input\_vnet\_name) | Name of the vnet to create | `string` | `null` | no |
 
@@ -86,6 +86,14 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 2.0.0 (2026-07-29)
+* PR [#18](https://github.com/miljodir/terraform-azurerm-virtual-network/pull/18) - Multi-repo update: support azurerm 5.0
+
+```
+Upgrades the module's constraints to work with azurerm 5.0
+Fixes breaking changes in the upgrade (if any)
+```
+
 ## 1.4.1 (2026-02-25)
 * PR [#17](https://github.com/miljodir/terraform-azurerm-virtual-network/pull/17) - add-tag-1.4.1
 
