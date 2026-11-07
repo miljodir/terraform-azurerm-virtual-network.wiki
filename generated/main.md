@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-network?ref=2.0.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-network?ref=2.1.0"
 
   # also any inputs for the module (see below)
 }
@@ -31,14 +31,14 @@ module "main" {
 
 | Name | Version |
 |------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | 4.31.0 |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | n/a |
 
 ## Modules
 
 | Name | Source | Version |
 |------|--------|---------|
 | <a name="module_group_member"></a> [group\_member](#module\_group\_member) | ./modules/rbac_role | n/a |
-| <a name="module_nsgs"></a> [nsgs](#module\_nsgs) | miljodir/nsg/azurerm | ~> 1.0 |
+| <a name="module_nsgs"></a> [nsgs](#module\_nsgs) | miljodir/nsg/azurerm | ~> 1.4 |
 
 ## Resources
 
@@ -59,7 +59,7 @@ module "main" {
 | <a name="input_address_space"></a> [address\_space](#input\_address\_space) | The address space that is used by the virtual network. This value must be provided | `list(string)` | `[]` | no |
 | <a name="input_create_resource_group"></a> [create\_resource\_group](#input\_create\_resource\_group) | Create resource group for network resources automatically? Defaults to false. | `bool` | `false` | no |
 | <a name="input_disable_microsegmentation"></a> [disable\_microsegmentation](#input\_disable\_microsegmentation) | Disable microsegmentation between subnets? Should only be used if necessary. Defaults to false. | `bool` | `false` | no |
-| <a name="input_dns_servers"></a> [dns\_servers](#input\_dns\_servers) | The DNS servers to be used with vNet. | `list(string)` | <pre>[<br>  "172.26.1.4"<br>]</pre> | no |
+| <a name="input_dns_servers"></a> [dns\_servers](#input\_dns\_servers) | The DNS servers to be used with vNet. | `list(string)` | <pre>[<br/>  "172.26.1.4"<br/>]</pre> | no |
 | <a name="input_ipam_pool_v4_id"></a> [ipam\_pool\_v4\_id](#input\_ipam\_pool\_v4\_id) | The ID of the Azure Network Manager IPv4 IPAM pool to associate with the virtual network. | `string` | `null` | no |
 | <a name="input_ipam_pool_v6_id"></a> [ipam\_pool\_v6\_id](#input\_ipam\_pool\_v6\_id) | The ID of the Azure Network Manager IPv6 IPAM pool to associate with the virtual network. | `string` | `null` | no |
 | <a name="input_location"></a> [location](#input\_location) | The location for virtual network resource. Defaults to resource group location if existing. If you want to create a resource group you must provide a location. | `string` | `null` | no |
@@ -67,7 +67,7 @@ module "main" {
 | <a name="input_number_of_ipv4_addresses"></a> [number\_of\_ipv4\_addresses](#input\_number\_of\_ipv4\_addresses) | The number of IPv4 addresses to use for the address range of the virtual network. | `number` | `256` | no |
 | <a name="input_number_of_ipv6_addresses"></a> [number\_of\_ipv6\_addresses](#input\_number\_of\_ipv6\_addresses) | The number of IPv6 addresses to use for the address range of the virtual network. | `number` | `281474976710656` | no |
 | <a name="input_route_tables_ids"></a> [route\_tables\_ids](#input\_route\_tables\_ids) | A map of subnet name to Route table ids | `map(string)` | `{}` | no |
-| <a name="input_subnets"></a> [subnets](#input\_subnets) | A map of subnets that should be created | <pre>map(object({<br>    address_prefixes                = optional(list(string))<br>    number_of_ipv4_addresses        = optional(number, 32) # defaults to a /27<br>    use_ipv6_pool                   = optional(bool, false)<br>    number_of_ipv6_addresses        = optional(number, 4294967296) # defaults to a /64<br>    service_endpoints               = optional(list(string))<br>    default_outbound_access_enabled = optional(bool, false)<br>    identity_delegations            = optional(list(string), [""])<br>    delegation = optional(map(object({<br>      name    = string<br>      actions = optional(list(string))<br>    })))<br>    create_nsg                  = optional(bool, true)<br>    network_security_group_name = optional(string, null)<br>    custom_rules = optional(list(object({<br>      name                                       = optional(string, "custom_rule_name")<br>      description                                = optional(string)<br>      priority                                   = number<br>      direction                                  = optional(string, "Any")<br>      access                                     = optional(string, "Deny")<br>      protocol                                   = optional(string, "*")<br>      source_port_range                          = optional(any)<br>      destination_port_range                     = optional(string, null)<br>      destination_port_ranges                    = optional(list(string), null)<br>      source_address_prefix                      = optional(string, null)<br>      source_address_prefixes                    = optional(list(string), null)<br>      destination_address_prefix                 = optional(string, null)<br>      destination_address_prefixes               = optional(list(string), null)<br>      source_application_security_group_ids      = optional(list(string), null)<br>      destination_application_security_group_ids = optional(list(string), null)<br>    })), [])<br>  }))</pre> | `{}` | no |
+| <a name="input_subnets"></a> [subnets](#input\_subnets) | A map of subnets that should be created. Omitted or null allow\_azure\_load\_balancer\_inbound is passed unchanged to the NSG module, which enables the AzureLoadBalancer inbound rule when the effective NSG name starts with lowercase p (case-sensitive); explicit true or false overrides this default. The effective NSG name is network\_security\_group\_name or the lowercased VNet-name-subnet-name-nsg fallback. GatewayManager is never created by the module; Application Gateway infrastructure access, if required, needs custom\_rules. These defaults apply only when create\_nsg is true and disable\_microsegmentation is false. When disable\_microsegmentation is true, neither the module default DenyAllInbound nor the load balancer rule is created; custom rules remain. | <pre>map(object({<br/>    address_prefixes                = optional(list(string))<br/>    number_of_ipv4_addresses        = optional(number, 32) # defaults to a /27<br/>    use_ipv6_pool                   = optional(bool, false)<br/>    number_of_ipv6_addresses        = optional(number, 4294967296) # defaults to a /64<br/>    service_endpoints               = optional(list(string))<br/>    default_outbound_access_enabled = optional(bool, false)<br/>    identity_delegations            = optional(list(string), [""])<br/>    delegation = optional(map(object({<br/>      name    = string<br/>      actions = optional(list(string))<br/>    })))<br/>    create_nsg                       = optional(bool, true)<br/>    network_security_group_name      = optional(string, null)<br/>    allow_azure_load_balancer_inbound = optional(bool)<br/>    custom_rules = optional(list(object({<br/>      name                                       = optional(string, "custom_rule_name")<br/>      description                                = optional(string)<br/>      priority                                   = number<br/>      direction                                  = optional(string, "Any")<br/>      access                                     = optional(string, "Deny")<br/>      protocol                                   = optional(string, "*")<br/>      source_port_range                          = optional(any)<br/>      destination_port_range                     = optional(string, null)<br/>      destination_port_ranges                    = optional(list(string), null)<br/>      source_address_prefix                      = optional(string, null)<br/>      source_address_prefixes                    = optional(list(string), null)<br/>      destination_address_prefix                 = optional(string, null)<br/>      destination_address_prefixes               = optional(list(string), null)<br/>      source_application_security_group_ids      = optional(list(string), null)<br/>      destination_application_security_group_ids = optional(list(string), null)<br/>    })), [])<br/>  }))</pre> | `{}` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | The tags to associate with your network and subnets. | `map(string)` | `null` | no |
 | <a name="input_vnet_name"></a> [vnet\_name](#input\_vnet\_name) | Name of the vnet to create | `string` | `null` | no |
 
@@ -86,6 +86,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 2.1.0 (2026-11-07)
+* PR [#21](https://github.com/miljodir/terraform-azurerm-virtual-network/pull/21) - feat: expose name-based NSG load balancer defaults with overrides
+
+```
+Minor release: Require NSG 1.4 within 1.x, remove the Application Gateway infrastructure option, and expose a nullable AzureLoadBalancer inbound override passed unchanged to the NSG module. Omitted/null infers from the effective NSG name's case-sensitive lowercase p prefix; explicit true/false wins. Generated names inherit the lowercased VNet prefix; custom NSG names control inference when supplied. Migration warning: GatewayManager now requires custom rules and probe defaults change, including older VNet consumers resolving NSG 1.4 without the override. Review custom deny precedence and duplicate rule names before enabling module defaults. Load balancer 4095 and DenyAllInbound 4096 remain; disable_microsegmentation=true suppresses both, while custom rules remain. NSG 1.4 publication is required before validation.
+```
+
 ## 2.0.0 (2026-07-29)
 * PR [#18](https://github.com/miljodir/terraform-azurerm-virtual-network/pull/18) - Multi-repo update: support azurerm 5.0
 
